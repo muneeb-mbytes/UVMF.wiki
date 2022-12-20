@@ -148,54 +148,68 @@ The fig shows the port declaration with respect to the testbench.
 
 ## YAML JTAG interface structure code snippet
 
+'''
   
      uvmf:
-     #interface name
-      interfaces:
-      "jtag":
-       clock: "clk"
-       reset: "rst"
-       reset_assertion_level: 'False'
-       veloce_ready: 'true'
-
-      #port declaration
-       ports:
-        - name: "tck"
+  interfaces:
+    "jtag":
+      clock: "clock"
+      reset: "reset"
+      reset_assertion_level: "True"
+      veloce_ready: "True"
+      ports: 
+        - name: "tck"   
+          width: "1"        
           dir: "output"
-          width: "1"
-        - name: "tms"
+          reset_value: "1'b0"
+        - name: "tms"  
+          width: "1"         
           dir: "output"
-          width: "1"
-        - name: "tdi"
+          reset_value: "1'b0"
+        - name: "tdi"  
+          width: "1"       
           dir: "output"
-          width: "1"
-        - name: "tdo"
+          reset_value: "1'b0" 
+        - name: "tdo" 
+          width: "1" 
           dir: "input"
-          width: "1"
-
-     #transaction variables
+          reset_value: "1'b0"
       transaction_vars:
-       - name: "tck"
-         type: "bit"
-       - name: "tms"
-         type: "bit"
-       - name: "tdi"
-         type: "bit"
-       - name: "tdo"
-         type: "bit"
+        - name: "tck"  
+          type: "bit"
+          isrand: "False"
+          iscompare: "True" 
+        - name: "tms" 
+          type: "bit"
+          isrand: "True"
+          iscompare: "True" 
+        - name: "tdi"    
+          type: "bit"
+          isrand: "True" 
+          iscompare: "True" 
+        - name: "tdo"
+          type: "bit"           
+          isrand: "False" 
+          iscompare: "True"
 
-    #configuration variables
       config_vars:
-       - name: "is_active"
-         type: "bit"
-         value: '1'
-       - name: "no_of_slaves"
-         type: "int"
-         value: '1'
-       - name: "has_coverage"
-         type: "bit"
-         value: '1'
+        - name: "is_active"
+          type: "bit"
+          isrand: "False"
+          value: "1"
+        - name: "no_of_slaves"
+          type: "int"
+          value: "1"
+          isrand: "True"
+        - name: "has_coverage"
+          type: "bit"
+          value: "1"
 
+      config_constraints:
+        - name: "slavecount"
+          value: "{ no_of_slaves>0;no_of_slaves<17 }"
+
+'''
 
 The above code shows the code structure of the YAML JTAG interface structure it is found in the directory UVMF_JTAG with the file name jtag_interface.yaml
 
