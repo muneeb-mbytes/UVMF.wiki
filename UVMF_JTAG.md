@@ -149,9 +149,9 @@ The fig shows the port declaration with respect to the testbench.
 ## YAML JTAG interface structure code snippet
 
       
-     uvmf:
+  uvmf:
     interfaces:
-    "jtag":
+     "jtag":
       clock: "clock"
       reset: "reset"
       reset_assertion_level: "True"
