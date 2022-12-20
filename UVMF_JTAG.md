@@ -148,7 +148,7 @@ The fig shows the port declaration with respect to the testbench.
 
 ## YAML JTAG interface structure code snippet
 
-        
+```        
   uvmf:
     interfaces:
      "jtag":
@@ -208,7 +208,7 @@ The fig shows the port declaration with respect to the testbench.
         - name: "slavecount"
           value: "{ no_of_slaves>0;no_of_slaves<17 }"    
      
-     
+ ```    
 
 The above code shows the code structure of the YAML JTAG interface structure it is found in the directory UVMF_JTAG with the file name jtag_interface.yaml
 
