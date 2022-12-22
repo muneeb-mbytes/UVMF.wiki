@@ -534,28 +534,52 @@ transaction-level simulation activities. This package is used by the driver/moni
 * It can optionally include predictor and scoreboard classes.  
 * The environment package can be reused when a block level UVMF testbench is being used as part of a subsystem/chip
 level testbench.    
-* The environment config file (JTAG_environment.yaml) is covered the more details.    
+* The environment config file (JTAG_environment.yaml) is covered the more details.  
 
-Syntax:    
+Code Snippet:  
 
-         uvmf:
-         environments:
-         env_name:
-         agents:
-         - initiator_responder: INITIATOR
-         name: env_name_agent_a
-         type: env_name_a
-         - initiator_responder: INITIATOR
-         name: env_name_agent_b
-         type: env_name_b
-  
+```  
+uvmf:
+  environments:
+    jtag:
+      agents:
+      - initiator_responder: INITIATOR
+        name: jtag_agent_a
+        type: jtag_a
+      - initiator_responder: INITIATOR
+        name: jtag_agent_b
+        type: jtag_b
+      analysis_components:
+      - name: jtag_pred
+        parameters: []
+        type: jtag_predictor
+      analysis_exports: []
+      analysis_ports: []
+      config_constraints: []
+      config_vars: []
+      existing_library_component: 'True'
+      hvl_pkg_parameters: []
+      non_uvmf_components: []
+      parameters: []
+      qvip_memory_agents: []
+      scoreboards:
+      - name: jtag_sb
+        sb_type: uvmf_in_order_scoreboard
+        trans_type: jtag_transaction
+      subenvs: []
+      tlm_connections:
+      - driver: jtag_agent_b.monitored_ap
+        receiver: jtag_pred.jtag_agent_b_ae
+        validate: 'True'
+      - driver: jtag_pred.jtag_sb_ap
+        receiver: jtag_sb.expected_analysis_export
+        validate: 'True'
+      - driver: jtag_agent_a.monitored_ap
+        receiver: jtag_sb.actual_analysis_export
+       validate: 'True'  
+```
+    
 
-image Snippet:  
-  
-<img width="346" alt="1" src="https://user-images.githubusercontent.com/110484152/208729287-22db5ce7-c1cf-42a4-aa38-a775d3138d7b.png">
-                                                        
-       Fig_1
-The snippet  shows the  UVMF code generator to create an  environment with name ‘JTAG_env_pkg’  
 
 Tells UVMF code generator to include 1 x Jtag_agent_a and 1 x Jtag_agent_b.  
 * name defines the instance name    
@@ -563,41 +587,13 @@ Tells UVMF code generator to include 1 x Jtag_agent_a and 1 x Jtag_agent_b.
 
 **Analysis_components:**  
 
-Syntax:  
-
-        analysis_components:
-        - name: env_name_pred
-        parameters: []
-        type: env_name_predictor
-        analysis_exports: []
-        analysis_ports: []
-
-image Snippet:  
-   
-<img width="197" alt="2" src="https://user-images.githubusercontent.com/110484152/208729368-94030b5e-f9d4-4bfb-90f4-cc3bc32d2f84.png">
-
-       Fig_2  
 
 * Analysis_ports defines UVMF code generator to include a component of type jtag_predictor with instance name  jtag_pred.  
 * This jtag_predictor component has not been defined yet and will be described in a separate YAML configuration file.  
 * These allow the user to specify analysis exports & ports to add to the environment class, typically implemented when the block level environment is to be utilized within a larger system level UVM testbench.
 * We don’t need to specify anything here for the jtag testbench.    
 
-Syntax:  
 
-      config_constraints: []
-      config_vars: []
-      existing_library_component: 'True'
-      hvl_pkg_parameters: []
-      non_uvmf_components: []
-      parameters: []
-      qvip_memory_agents: []    
-
-image Snippet:  
-  
-<img width="304" alt="3" src="https://user-images.githubusercontent.com/110484152/208729443-427c658d-b506-468f-a90d-256541c4f58e.png">
-
-         Fig_3  
 
 * These allow the user to specify environment level configuration variables, configuration
  constraints and parameters for the environment class.  
