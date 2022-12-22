@@ -677,9 +677,7 @@ image snippet:
 * jtag_agent_a : instance name of agent
 * monitored_ap : fixed name for analysis port on all UVMF agents
 * jtag_sb : instance name of jtag scoreboard
-* actual_analysis_export : fixed name for scoreboard ‘actual’ analysis export  
-
-## Jtag environment yaml  
+* actual_analysis_export : fixed name for scoreboard ‘actual’ analysis export   
 
 **UVMF Environment Packages**  
 
