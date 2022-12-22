@@ -578,8 +578,6 @@ uvmf:
         receiver: jtag_sb.actual_analysis_export
        validate: 'True'  
 ```
-    
-
 
 Tells UVMF code generator to include 1 x Jtag_agent_a and 1 x Jtag_agent_b.  
 * name defines the instance name    
@@ -587,19 +585,10 @@ Tells UVMF code generator to include 1 x Jtag_agent_a and 1 x Jtag_agent_b.
 
 **Analysis_components:**  
 
-
 * Analysis_ports defines UVMF code generator to include a component of type jtag_predictor with instance name  jtag_pred.  
 * This jtag_predictor component has not been defined yet and will be described in a separate YAML configuration file.  
 * These allow the user to specify analysis exports & ports to add to the environment class, typically implemented when the block level environment is to be utilized within a larger system level UVM testbench.
-* We don’t need to specify anything here for the jtag testbench.    
-
-
-
-* These allow the user to specify environment level configuration variables, configuration
- constraints and parameters for the environment class.  
-* Parameters specified here can be passed down into any of the instantiated agents or other
- analysis components.  
-* We don’t need to specify anything here for the jtag testbench.  
+* We don’t need to specify anything here for the jtag testbench.      
 
 **Scoreboard**  
 
@@ -609,24 +598,6 @@ Here we specify the following for jtag testbench
 • The class type for the scoreboard = uvmf_in_order_scoreboard. This is a UVMF base library component  
 • We define the transaction class that the scoreboard will operate on to be jtag_transaction    
 
-The subenvs entry allows the user to import other pre-generated UVMF environments, thus creating a hierarchical environment.  
-Typically this is used when importing QVIP UVMF environments or creating a system level UVMF testbench that is reusing block level UVMF environments
-We don’t need to specify anything here for the jtag testbench.    
-
-Syntax:  
-
-       scoreboards:
-       - name: env_name_sb
-       sb_type: uvmf_in_order_scoreboard
-       trans_type: env_name_transaction
-       subenvs: []
- 
-image snippet:  
- 
-<img width="319" alt="4" src="https://user-images.githubusercontent.com/110484152/208729518-fd895c59-c2b4-4f2d-a3a8-3a7a30ebd7ab.png">
- 
-         Fig_4  
-
 **TLM_connections**  
 
 The tlm_connections entry allows the user to specify a point to point connection between 2 ports/exports  
@@ -634,39 +605,25 @@ The tlm_connections entry allows the user to specify a point to point connection
 * The receiver entry is the end point.   
 * Validate is  checking, it is optional.     
 
-Syntax:  
+**Connection 1**  
 
-        tlm_connections:
-        - driver: env_name_agent_b.monitored_ap
-        receiver: env_name_pred.env_name_agent_b_ae
-        validate: 'True'
-        - driver: env_name_pred.env_name_sb_ap
-        receiver: env_name_sb.expected_analysis_export
-        validate: 'True'
-        - driver: env_name_agent_a.monitored_ap
-        receiver: env_name_sb.actual_analysis_export
-        validate: 'True'
- 
-image snippet:  
-
-<img width="387" alt="5" src="https://user-images.githubusercontent.com/110484152/208729609-6e582630-4c5d-483a-a7f9-27e16898162a.png">
-           
-       Fig_5  
-
- 
 ![image](https://user-images.githubusercontent.com/110484152/208734552-a1d0b1a4-3c41-418a-bfe0-b7fdbfdd32dd.png)  
 
 * jtag_agent_b : instance name of agent
 * monitored_ap : fixed name for analysis port on all UVMF agents
 * jtag_pred : instance name of jtag predictor
-* jtag_agent_b_ae : fixed name for predictor analysis export  
+* jtag_agent_b_ae : fixed name for predictor analysis export    
+
+**Connection 2**  
 
 ![image](https://user-images.githubusercontent.com/110484152/208734684-520f2a75-a689-4bfc-9776-569b97b137a7.png)
 
 * jtag_pred : instance name of predictor
 * jtag_sb_ap : fixed name for analysis port on scoreboard [‘_ap’ added to inst name]
 * jtag_sb : instance name of scoreboard
-* expected_analysis_export : fixed name for scoreboard ‘expected’ analysis export   
+* expected_analysis_export : fixed name for scoreboard ‘expected’ analysis export    
+
+**Connection 3** 
 
 ![image](https://user-images.githubusercontent.com/110484152/208734853-42b5d896-824d-4caf-9d06-f0d60ebcbe49.png)  
 
@@ -675,244 +632,6 @@ image snippet:
 * jtag_sb : instance name of jtag scoreboard
 * actual_analysis_export : fixed name for scoreboard ‘actual’ analysis export   
 
-**UVMF Environment Packages**  
-
-* UVMF uses a separate environment level YAML configuration file to generate the environment level classes.    
-* The classes for the environment, its configuration, and sequence are included in the generated environment package.    
-* It can optionally include predictor and scoreboard classes.  
-* The environment package can be reused when a block level UVMF testbench is being used as part of a subsystem/chip
-level testbench.    
-* The environment config file (JTAG_environment.yaml) is covered the more details.    
-  
-Code Snippet:  
-
-```  
-uvmf:
-  environments:
-    jtag:
-      agents:
-      - initiator_responder: INITIATOR
-        name: jtag_agent_a
-        type: jtag_a
-      - initiator_responder: INITIATOR
-        name: jtag_agent_b
-        type: jtag_b
-      analysis_components:
-      - name: jtag_pred
-        parameters: []
-        type: jtag_predictor
-      analysis_exports: []
-      analysis_ports: []
-      config_constraints: []
-      config_vars: []
-      existing_library_component: 'True'
-      hvl_pkg_parameters: []
-      non_uvmf_components: []
-      parameters: []
-      qvip_memory_agents: []
-      scoreboards:
-      - name: jtag_sb
-        sb_type: uvmf_in_order_scoreboard
-        trans_type: jtag_transaction
-      subenvs: []
-      tlm_connections:
-      - driver: jtag_agent_b.monitored_ap
-        receiver: jtag_pred.jtag_agent_b_ae
-        validate: 'True'
-      - driver: jtag_pred.jtag_sb_ap
-        receiver: jtag_sb.expected_analysis_export
-        validate: 'True'
-      - driver: jtag_agent_a.monitored_ap
-        receiver: jtag_sb.actual_analysis_export
-       validate: 'True'  
-```
-
-
-The snippet  shows the  UVMF code generator to create an  environment with name ‘JTAG_env_pkg’  
-
-Tells UVMF code generator to include 1 x Jtag_agent_a and 1 x Jtag_agent_b.  
-* name defines the instance name    
-* type is the name of the agent given by the user in the interface YAML configuration file  
-
-**Analysis_components:**  
-
-Syntax:  
-
-        analysis_components:
-        - name: env_name_pred
-        parameters: []
-        type: env_name_predictor
-        analysis_exports: []
-        analysis_ports: []
-
-image Snippet:  
-   
-<img width="197" alt="2" src="https://user-images.githubusercontent.com/110484152/208729368-94030b5e-f9d4-4bfb-90f4-cc3bc32d2f84.png">
-
-       Fig_2  
-
-* Analysis_ports defines UVMF code generator to include a component of type jtag_predictor with instance name  jtag_pred.  
-* This jtag_predictor component has not been defined yet and will be described in a separate YAML configuration file.  
-* These allow the user to specify analysis exports & ports to add to the environment class, typically implemented when the block level environment is to be utilized within a larger system level UVM testbench.
-* We don’t need to specify anything here for the jtag testbench.    
-
-Syntax:  
-
-      config_constraints: []
-      config_vars: []
-      existing_library_component: 'True'
-      hvl_pkg_parameters: []
-      non_uvmf_components: []
-      parameters: []
-      qvip_memory_agents: []    
-
-image Snippet:  
-  
-<img width="304" alt="3" src="https://user-images.githubusercontent.com/110484152/208729443-427c658d-b506-468f-a90d-256541c4f58e.png">
-
-         Fig_3  
-
-* These allow the user to specify environment level configuration variables, configuration
- constraints and parameters for the environment class.  
-* Parameters specified here can be passed down into any of the instantiated agents or other
- analysis components.  
-* We don’t need to specify anything here for the jtag testbench.  
-
-**Scoreboard**  
-
-The scoreboards entry allow the user to specify any scoreboard components to be added the environment class.
-Here we specify the following for jtag testbench
-• Add a scoreboard component with instance name = jtag_sb  
-• The class type for the scoreboard = uvmf_in_order_scoreboard. This is a UVMF base library component  
-• We define the transaction class that the scoreboard will operate on to be jtag_transaction    
-
-The subenvs entry allows the user to import other pre-generated UVMF environments, thus creating a hierarchical environment.  
-Typically this is used when importing QVIP UVMF environments or creating a system level UVMF testbench that is reusing block level UVMF environments
-We don’t need to specify anything here for the jtag testbench.    
-
-Syntax:  
-
-       scoreboards:
-       - name: env_name_sb
-       sb_type: uvmf_in_order_scoreboard
-       trans_type: env_name_transaction
-       subenvs: []
- 
-image snippet:  
- 
-<img width="319" alt="4" src="https://user-images.githubusercontent.com/110484152/208729518-fd895c59-c2b4-4f2d-a3a8-3a7a30ebd7ab.png">
- 
-         Fig_4  
-
-**TLM_connections**  
-
-The tlm_connections entry allows the user to specify a point to point connection between 2 ports/exports  
-* The driver entry is the start point.  
-* The receiver entry is the end point.   
-* Validate is  checking, it is optional.     
-
-Syntax:  
-
-        tlm_connections:
-        - driver: env_name_agent_b.monitored_ap
-        receiver: env_name_pred.env_name_agent_b_ae
-        validate: 'True'
-        - driver: env_name_pred.env_name_sb_ap
-        receiver: env_name_sb.expected_analysis_export
-        validate: 'True'
-        - driver: env_name_agent_a.monitored_ap
-        receiver: env_name_sb.actual_analysis_export
-        validate: 'True'
- 
-image snippet:  
-
-<img width="387" alt="5" src="https://user-images.githubusercontent.com/110484152/208729609-6e582630-4c5d-483a-a7f9-27e16898162a.png">
-           
-       Fig_5  
-
- 
-![image](https://user-images.githubusercontent.com/110484152/208734552-a1d0b1a4-3c41-418a-bfe0-b7fdbfdd32dd.png)  
-
-* jtag_agent_b : instance name of agent
-* monitored_ap : fixed name for analysis port on all UVMF agents
-* jtag_pred : instance name of jtag predictor
-* jtag_agent_b_ae : fixed name for predictor analysis export  
-
-![image](https://user-images.githubusercontent.com/110484152/208734684-520f2a75-a689-4bfc-9776-569b97b137a7.png)
-
-* jtag_pred : instance name of predictor
-* jtag_sb_ap : fixed name for analysis port on scoreboard [‘_ap’ added to inst name]
-* jtag_sb : instance name of scoreboard
-* expected_analysis_export : fixed name for scoreboard ‘expected’ analysis export   
-
-![image](https://user-images.githubusercontent.com/110484152/208734853-42b5d896-824d-4caf-9d06-f0d60ebcbe49.png)  
-
-* jtag_agent_a : instance name of agent
-* monitored_ap : fixed name for analysis port on all UVMF agents
-* jtag_sb : instance name of jtag scoreboard
-* actual_analysis_export : fixed name for scoreboard ‘actual’ analysis export
-
-## Jtag Testbench yaml
-
-The test bench YAML data structure contains information about a bench’s name, top-level environment and a host of optional data regarding how to drive clocks and resets as well as active vs. passive mode settings for underlying BFMs. 
-This information is used to create the following content:  
-• Classes: Top level test, top level virtual sequence.  
-• Package: Top level test package, top level sequence package, top level parameters package.  
-• Modules: hdl_top, hvl_top  
-• Compilation flow: File list and Makefile  
-
-
-Specifies if the given BFM (specified by "bfm_name") is ACTIVE or PASSIVE for this test bench. If left unspecified the BFM will be ACTIVE.
-
-
-
-The top level testbench will instantiate the JTAG env (which in turn instantiates the ALU interface agents as well as the environment configuration class
-1.  It facilitates the top-down configuration of the environment, which in turn configures the agents.
-2.  It provides a default sequences and a default test to run
-3.  It provides a simulation directory and makefile/run.do file for compiling and simulating the generated code
-4. The code generated from the bench level config file is specific to the DUT it is testing and in general will be non-reusable 
-code.  
-
-# jtag_utils.yaml
-
-* The util_components section in the YAML based UVMF code generators can be used to characterize a 
-  predictor with any combination of analysis ports and analysis exports. Once generated, the user only 
-  needs to implement the behavioral model within the generated predictor class.
-* The predictor to be used in our environment can optionally either be defined in the same YAML file as 
-  the environment or in a separate file.  
-  
-```  
-uvmf:
-  util_components:
-    jtag_predictor:
-      analysis_exports:  
-      - name: jtag_agent_b_ae  
-        type: 'jtag_transaction #()'  
-      analysis_ports:  
-      - name: jtag_sb_ap  
-        type: 'jtag_transaction #()'
-      type: predictor
- 
-```  
-
-`uvmf:`  
-`  util_components:`  
-`    jtag_predictor:`
-
-* Tells UVMF code generator to create an analysis component with name ‘ALU_predictor’.  
-
-`analysis_exports:`  
-`- name: jtag_agent_b_ae`  
-`  type: 'jtag_transaction #()'`  
-`analysis_ports:`  
-`- name: jtag_sb_ap`  
-`  type: 'jtag_transaction #()'`  
-
-* Tells UVMF code generator to create exports/ports with the specified names and specified transaction
-  types.  
-
-`type: predictor`  
-* util_component type is predictor.  
 
 
 
