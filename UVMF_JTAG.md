@@ -630,7 +630,9 @@ The tlm_connections entry allows the user to specify a point to point connection
 * jtag_agent_a : instance name of agent
 * monitored_ap : fixed name for analysis port on all UVMF agents
 * jtag_sb : instance name of jtag scoreboard
-* actual_analysis_export : fixed name for scoreboard ‘actual’ analysis export   
+* actual_analysis_export : fixed name for scoreboard ‘actual’ analysis export 
+
+---  
 
 ## Jtag Testbench yaml
 
