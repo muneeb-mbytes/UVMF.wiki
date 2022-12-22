@@ -687,26 +687,51 @@ image snippet:
 * The environment package can be reused when a block level UVMF testbench is being used as part of a subsystem/chip
 level testbench.    
 * The environment config file (JTAG_environment.yaml) is covered the more details.    
-
-Syntax:    
-
-         uvmf:
-         environments:
-         env_name:
-         agents:
-         - initiator_responder: INITIATOR
-         name: env_name_agent_a
-         type: env_name_a
-         - initiator_responder: INITIATOR
-         name: env_name_agent_b
-         type: env_name_b
   
+Code Snippet:  
 
-image Snippet:  
-  
-<img width="346" alt="1" src="https://user-images.githubusercontent.com/110484152/208729287-22db5ce7-c1cf-42a4-aa38-a775d3138d7b.png">
-                                                        
-       Fig_1
+```  
+uvmf:
+  environments:
+    jtag:
+      agents:
+      - initiator_responder: INITIATOR
+        name: jtag_agent_a
+        type: jtag_a
+      - initiator_responder: INITIATOR
+        name: jtag_agent_b
+        type: jtag_b
+      analysis_components:
+      - name: jtag_pred
+        parameters: []
+        type: jtag_predictor
+      analysis_exports: []
+      analysis_ports: []
+      config_constraints: []
+      config_vars: []
+      existing_library_component: 'True'
+      hvl_pkg_parameters: []
+      non_uvmf_components: []
+      parameters: []
+      qvip_memory_agents: []
+      scoreboards:
+      - name: jtag_sb
+        sb_type: uvmf_in_order_scoreboard
+        trans_type: jtag_transaction
+      subenvs: []
+      tlm_connections:
+      - driver: jtag_agent_b.monitored_ap
+        receiver: jtag_pred.jtag_agent_b_ae
+        validate: 'True'
+      - driver: jtag_pred.jtag_sb_ap
+        receiver: jtag_sb.expected_analysis_export
+        validate: 'True'
+      - driver: jtag_agent_a.monitored_ap
+        receiver: jtag_sb.actual_analysis_export
+       validate: 'True'  
+```
+
+
 The snippet  shows the  UVMF code generator to create an  environment with name ‘JTAG_env_pkg’  
 
 Tells UVMF code generator to include 1 x Jtag_agent_a and 1 x Jtag_agent_b.  
@@ -840,33 +865,10 @@ This information is used to create the following content:
 • Modules: hdl_top, hvl_top  
 • Compilation flow: File list and Makefile  
 
-**code snippet for JTAG YAML**
 
-      uvmf:  
-        benches:  
-         jtag:  
-    
-      active_passive:
-      - bfm_name: jtag_agent_a
-        value: ACTIVE
-      - bfm_name: jtag_agent_b
-        value: ACTIVE
-        top_env: jtag
-
-**syntax:**
-             
-              bfm_name: "<name>"
-              value: "ACTIVE|PASSIVE"
 Specifies if the given BFM (specified by "bfm_name") is ACTIVE or PASSIVE for this test bench. If left unspecified the BFM will be ACTIVE.
 
-**Example:**
 
-              active_passive:
-               - bfm_name: jtag_agent_a
-                 value: ACTIVE
-               - bfm_name: jtag_agent_b
-                 value: ACTIVE
-               top_env: jtag
 
 The top level testbench will instantiate the JTAG env (which in turn instantiates the ALU interface agents as well as the environment configuration class
 1.  It facilitates the top-down configuration of the environment, which in turn configures the agents.
