@@ -1,4 +1,4 @@
-# Leaf Sequence: 
+# Leaf Sequence 
 
 * It is the main VIP sequence provided by the vendors. 
 * we use sequence layering in order to start the leaf sequence from our test case.
