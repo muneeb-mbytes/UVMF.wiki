@@ -10,4 +10,6 @@
                           Fig: Leaf sequence  
 
 * Here leaf sequence is the vendor sequence and parent, grandparent sequence is our own sequence.  
-* 
+* The leaf sequence is instantiating inside the our sequences.  
+* Inorder to start the leaf sequence first we start the grandparent sequence using start method by passing null as the sequencer. Then body task of grandparent contains parent sequence start method with the sequencer has null and will execute the body task of grandparent.
+* Then parent body task contains the leaf sequence start method which has real sequencer and start the sequence of leaf sequence.
