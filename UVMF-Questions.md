@@ -9,7 +9,7 @@ endgenerate
 ```
 * Inside block, can have module instance, user-defined primitives, continuous assignment, initial and always blocks.  
 
- **genvar  **
+ **genvar**
 Genvar is the loop variable that can be declared inside or outside the generate block.  
 
  
@@ -55,7 +55,7 @@ endmodule
 
 <img width="793" alt="gen" src="https://user-images.githubusercontent.com/110443268/210970942-1bb400af-a82a-48a5-ba96-39c56873a89c.png">
                       
-                                fig - Output for generate block
+                                fig 1- Output for generate block
 
 
 ***
@@ -106,7 +106,7 @@ Here in the above example Inter and intra-assignment delays code
 ![in_it drawio (1)](https://user-images.githubusercontent.com/106074838/211134133-4ce4789a-5446-4cc9-a345-f4ac1d75d0b9.png)
 
 
-        Fig. - output for Inter and intra-assignment delays code
+        Fig. 2 - output for Inter and intra-assignment delays code
 
 
 
@@ -123,7 +123,7 @@ at 15-time a and b are evaluated but not yet assigned when the blocking statemen
 
 ![import1 drawio](https://user-images.githubusercontent.com/113417083/210945059-8afa4751-cb48-4f38-92e6-afb4558a5b70.png)  
 
-      Figure 1: General example for importing packages.
+      Figure 3: General example for importing packages.
   
 Let us assume the above example, in which the `pkg1` are included with 2 files. In similar way `pkg2` is imported with `pkg1` along with including 2 files and `pkg3` is imported with `pkg2`and includes two more files.  
 
@@ -140,7 +140,7 @@ In UVMF, for system level testbench generation there will be generation of 3 mai
    
  ![import2](https://user-images.githubusercontent.com/113417083/210991685-3e334279-e4f5-4d51-9276-58142ab8d666.jpg)
 
-      Figure 2: Only sub_env_pkg is imported, agent_pkg files cannot be used in env_pkg as it has not been imported.
+      Figure 4: Only sub_env_pkg is imported, agent_pkg files cannot be used in env_pkg as it has not been imported.
  
 
  Now if we try to compile and simulate the whole code we will get compile error as the files which are included in agent_pkg are not available to use at environment level because env_pkg as not imported the agent_pkg. Eventhough agent is hierarchically below the environmrnt still it was not able to access the agent_pkg. By this it is very clear that imports are not hierarchically usable, If we want to use any internal blocks files still we have to import that file and has to reuse. 
@@ -149,7 +149,7 @@ In UVMF, for system level testbench generation there will be generation of 3 mai
 
 ![import3](https://user-images.githubusercontent.com/113417083/210993648-86fb774f-f7a9-4445-8635-f1fb0e6ed00b.jpg)  
 
-       Figure 3: agent_pkg and sub_env_pkg are imported in env_pkg for sucessfull compilation.
+       Figure 5: agent_pkg and sub_env_pkg are imported in env_pkg for sucessfull compilation.
 
 * **NOTE:** ``For Successful compilation of generated system level code using UVMF, we have to import the agent packages in the system level environment yaml file. So that all the files from sub_env blocks and agent blocks are available and can be used by the top_env block.``      
 
@@ -162,7 +162,7 @@ In UVMF, for system level testbench generation there will be generation of 3 mai
 
 ![image](https://user-images.githubusercontent.com/110448056/208593633-95a17ffa-1af3-473f-81fd-8745ac2e941b.png)
 
-                                  Fig.1 Working of Serial Protocols
+                                  Fig.6 Working of Serial Protocols
 
 ## Basic Modes of serial data transmission
 
@@ -177,7 +177,7 @@ In UVMF, for system level testbench generation there will be generation of 3 mai
 
 ![image](https://user-images.githubusercontent.com/110448056/208593772-74eeb0f6-e1eb-41db-a484-09a159f27400.png)
 
-                                Fig.2 Working of Parallel Protocols
+                                Fig.7 Working of Parallel Protocols
 
 
  ## Difference between Serial and Parallel Protocols:
@@ -251,15 +251,15 @@ Example:
 
 ![rand_seq](https://user-images.githubusercontent.com/110448382/211132438-1e074940-5654-45f8-a706-419744d2344b.png)  
 
-                         Figure 1: call print() function in random sequence class
+                         Figure 8: call print() function in random sequence class
 
 ![trans_do_print](https://user-images.githubusercontent.com/110448382/211132460-23e39e7e-246b-47d4-96d7-8af1d3747380.png)  
 
-                         Figure 2: add printing preference in do_print() function in transaction class
+                         Figure 9: add printing preference in do_print() function in transaction class
 
 ![output_table](https://user-images.githubusercontent.com/110448382/211132496-102c8220-0d3e-4e16-8931-69c8a23bd8a8.png)  
 
-                         Figure 3: output in table format
+                         Figure 10: output in table format
 
 
 ***
@@ -268,6 +268,9 @@ Example:
 # 7. UVM Deadlock Method:
 
 ![image](https://user-images.githubusercontent.com/113415458/210953878-b9f960c4-4b5b-4a08-979b-fc2a813a4814.png)
+
+            Figure 11: UVM Deadlock Method diagram 
+
 
 Generally, a sequence that is in the test, transmits the transactions to the sequencer and then the sequencer sends the transactions to the driver. If an object is created for a sequence then the sequencer initiates the transaction to the driver. But if the object is created again using a new method that creates a memory for another sequencer and driver then that sequencer is pointing to another driver but the driver which created in the previous case is still waiting for that sequence this waiting is called UVM DEADLOCK.
 
@@ -390,15 +393,16 @@ Here when the test `ex_test` is being called each and every phase in it is calle
 
 ![image](https://user-images.githubusercontent.com/113414009/211302361-454e7be4-cdda-45fe-ad66-c079aa061320.png)
 
-
-[Git lab link ]    
+        figure 12 : raise objections and drop objections 
+    
  
 ## phase_ready_to_end  
 * phase_ready_to_end() is called whenever the total objection count for the current phase decrements to 0.  
 * For every type of phase, phase_ready_to_end will be iterated for 19 times. After this iteration, all forks will be killed.  
 *  If the objection is raised and dropped in phase_ready_to_end(), it will be called again. To avoid endless loops, there is a maximum count of phase_ready_to_end() that defaults to 20.  
 
-[Github lab link] 
+
+***
 
 # 9 How to add a sequence to UVMF testbench :    
 **Step 1** : create a leaf sequence in the interface (here it is add_fixed_sequence)   
@@ -406,7 +410,7 @@ Here when the test `ex_test` is being called each and every phase in it is calle
 
 ![seq1 drawio](https://user-images.githubusercontent.com/110447489/211468162-252b267e-b86d-4fe3-b11f-036c78606abd.png)  
                         
-                                         Fig-1
+                                         Fig-13 add a sequence to UVMF testbench
   
 * Under the src file we can create our own sequences.
 Here we created **add_in_fixed_sequence.sv**.In this sequence we gave the fixed value of input.  
@@ -475,7 +479,8 @@ we need to add our created sequence handle in that file **(add_ben_bench_sequenc
 
 ![CHALLANGE-Page-3 drawio](https://user-images.githubusercontent.com/110447489/211484256-66bab907-30c0-4ba4-82f7-55880c932707.png)
 
-                      fig-3  
+                      fig-14  create a handle for the leaf sequence in sequence base  
+
 [lab link](https://github.com/muneeb-mbytes/UVMF/blob/main/UVM_Framework/UVMF_2022.3/adder_yaml/newtest/project_benches/add_ben/tb/sequences/src/add_ben_bench_sequence_base.svh)  
 
 **Step 4:** create a virtual sequence to start leaf sequence(here add_fixed_sequence)  
@@ -537,7 +542,7 @@ Now we direct to path - **UVM_Framework/UVMF_2022.3/adder_yaml/newtest/project_b
 
 ![CHALLANGE-Page-2 drawio](https://user-images.githubusercontent.com/110447489/211484186-9f3be76d-808b-479e-bf92-6cb332b13845.png)
                  
-                                         fig-2   
+                                         fig-15     
 
 **code snippet:**  
 ```
@@ -651,7 +656,7 @@ Another file having macros with different name and here in our file it is MY_CLA
 
 ![ifndef](https://user-images.githubusercontent.com/113417083/211516445-ba8a246c-5879-44a9-9d98-20f3785061b1.png)
 
-     Figure 2: Simulates without any error, as the macros name were diffrent.  
+     Figure 16: Simulates without any error, as the macros name were diffrent.  
 
 **Example2:** Macros with same name does'nt compile both the files.  
 
@@ -715,6 +720,8 @@ Error during compilation as two files have the same macro names.
 
 ![ifndef1](https://user-images.githubusercontent.com/113417083/211523648-2bf82bfb-a5ab-462e-9546-02a3c27675d8.png)  
 
+       figure 17
+
 # 11 Leaf Sequence 
 
 * It is the main VIP sequence provided by the vendors. 
@@ -724,7 +731,7 @@ Error during compilation as two files have the same macro names.
 ![Untitled Diagram-Page-1 drawio (1)](https://user-images.githubusercontent.com/113415528/211134503-8d4197b8-ee5c-4758-8126-2e0980b0f1c5.png)
 
   
-                          Fig: Leaf sequence  
+                          Fig 18: Leaf sequence  
 
 * Here leaf sequence is the vendor sequence and parent, grandparent sequence is our own sequences which are virtual sequences.  
 * The leaf sequence is instantiating inside the our sequences.  
