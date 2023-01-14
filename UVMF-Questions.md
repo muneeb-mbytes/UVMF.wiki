@@ -460,7 +460,7 @@ endclass: add_in_fixed_sequence
 // pragma uvmf custom external begin
 // pragma uvmf custom external end
 ```   
-[lab link](https://github.com/muneeb-mbytes/UVMF/blob/main/UVM_Framework/UVMF_2022.3/adder_yaml/newtest/verification_ip/interface_packages/add_in_pkg/src/add_in_fixed_sequence.sv)  
+**[lab link]** (https://github.com/muneeb-mbytes/UVMF/blob/main/UVM_Framework/UVMF_2022.3/adder_yaml/newtest/verification_ip/interface_packages/add_in_pkg/src/add_in_fixed_sequence.sv)  
 
 **Step 2:** include the sequence created in the interface package(in our case add_in_pkg.sv)  
 * After adding the sequence file in src we need to include all created file in add_in_pkg.sv ,which is located in **UVM_Framework/UVMF_2022.3/adder_yaml/newtest/verification_ip/interface_packages/add_in_pkg/add_in_pkg.sv**.  
@@ -472,7 +472,7 @@ We add all the created sequence.sv file under the pragma_begin end in add_in_pkg
    `include "src/add_in_fixed_sequence.sv"
    // UVMF_CHANGE_ME : When adding new interface sequences to the src directory
 ```    
-[lab link](https://github.com/muneeb-mbytes/UVMF/blob/main/UVM_Framework/UVMF_2022.3/adder_yaml/newtest/verification_ip/interface_packages/add_in_pkg/add_in_pkg.sv)  
+**[lab link]** (https://github.com/muneeb-mbytes/UVMF/blob/main/UVM_Framework/UVMF_2022.3/adder_yaml/newtest/verification_ip/interface_packages/add_in_pkg/add_in_pkg.sv)  
 
 **Step 3:** create a handle for the leaf sequence in sequence base (in our case it is add_ben_bench_sequence_base.sv)    
 we need to add our created sequence handle in that file **(add_ben_bench_sequence_base.svh)**
@@ -481,7 +481,7 @@ we need to add our created sequence handle in that file **(add_ben_bench_sequenc
 
                       fig-14  create a handle for the leaf sequence in sequence base  
 
-[lab link](https://github.com/muneeb-mbytes/UVMF/blob/main/UVM_Framework/UVMF_2022.3/adder_yaml/newtest/project_benches/add_ben/tb/sequences/src/add_ben_bench_sequence_base.svh)  
+**[lab link]** (https://github.com/muneeb-mbytes/UVMF/blob/main/UVM_Framework/UVMF_2022.3/adder_yaml/newtest/project_benches/add_ben/tb/sequences/src/add_ben_bench_sequence_base.svh)  
 
 **Step 4:** create a virtual sequence to start leaf sequence(here add_fixed_sequence)  
 
@@ -520,7 +520,7 @@ endclass : add_fixed_sequence
 
 `endif
   ```  
-[lab link](https://github.com/muneeb-mbytes/UVMF/blob/main/UVM_Framework/UVMF_2022.3/adder_yaml/newtest/project_benches/add_ben/tb/sequences/src/add_fixed_sequence.sv)  
+**[lab link]** (https://github.com/muneeb-mbytes/UVMF/blob/main/UVM_Framework/UVMF_2022.3/adder_yaml/newtest/project_benches/add_ben/tb/sequences/src/add_fixed_sequence.sv)  
 
 **Step 5:** include the virtual sequence in sequence_pkg(here it is add_ben_sequences_pkg.sv)  
 
@@ -533,7 +533,7 @@ Now we include the above file in the package file of **add_ben_sequences_pkg.sv*
   
   // UVMF_CHANGE_ME : When adding new sequences to the src directory  
 ``` 
-[lab link](https://github.com/muneeb-mbytes/UVMF/blob/main/UVM_Framework/UVMF_2022.3/adder_yaml/newtest/project_benches/add_ben/tb/sequences/add_ben_sequences_pkg.sv)  
+**[lab link]** (https://github.com/muneeb-mbytes/UVMF/blob/main/UVM_Framework/UVMF_2022.3/adder_yaml/newtest/project_benches/add_ben/tb/sequences/add_ben_sequences_pkg.sv)  
 
 
 **Step 6:** create a test to start that sequence (here it is add_fixed_test.sv)  
@@ -542,7 +542,7 @@ Now we direct to path - **UVM_Framework/UVMF_2022.3/adder_yaml/newtest/project_b
 
 ![CHALLANGE-Page-2 drawio](https://user-images.githubusercontent.com/110447489/211484186-9f3be76d-808b-479e-bf92-6cb332b13845.png)
                  
-                                         fig-15     
+                                         fig-15  which are auto-generated and  own created sequence file list   
 
 **code snippet:**  
 ```
@@ -572,7 +572,7 @@ endclass : add_fixed_test
 
 Here we are overriding it with our created sequence handle so that it will not run the auto-generated sequences which are present in **add_ben_bench_sequence_base.svh** (located at UVM_Framework/UVMF_2022.3/adder_yaml/newtest/project_benches/add_ben/tb/sequences/src/add_ben_bench_sequence_base.svh)    
 
-[lab link](https://github.com/muneeb-mbytes/UVMF/blob/main/UVM_Framework/UVMF_2022.3/adder_yaml/newtest/project_benches/add_ben/tb/tests/src/add_fixed_test.sv)  
+**[lab link]** (https://github.com/muneeb-mbytes/UVMF/blob/main/UVM_Framework/UVMF_2022.3/adder_yaml/newtest/project_benches/add_ben/tb/tests/src/add_fixed_test.sv)  
 
 
 **Step 7:** include that test in the tests_package(here it is add_ben_tests_pkg.sv)  
@@ -585,7 +585,7 @@ Now include your sequence file in the test_package (add_ben_tests_pkg.sv which i
    `include "src/add_fixed_test.sv"
   // UVMF_CHANGE_ME : When adding new tests to the src directory
 ```
-[lab link](https://github.com/muneeb-mbytes/UVMF/blob/main/UVM_Framework/UVMF_2022.3/adder_yaml/newtest/project_benches/add_ben/tb/tests/add_ben_tests_pkg.sv)     
+**[lab link]** (https://github.com/muneeb-mbytes/UVMF/blob/main/UVM_Framework/UVMF_2022.3/adder_yaml/newtest/project_benches/add_ben/tb/tests/add_ben_tests_pkg.sv)     
 
 
 ***
@@ -656,7 +656,7 @@ Another file having macros with different name and here in our file it is MY_CLA
 
 ![ifndef](https://user-images.githubusercontent.com/113417083/211516445-ba8a246c-5879-44a9-9d98-20f3785061b1.png)
 
-     Figure 16: Simulates without any error, as the macros name were diffrent.  
+         Figure 16: Simulates without any error, as the macros name were diffrent.  
 
 **Example2:** Macros with same name does'nt compile both the files.  
 
@@ -720,7 +720,7 @@ Error during compilation as two files have the same macro names.
 
 ![ifndef1](https://user-images.githubusercontent.com/113417083/211523648-2bf82bfb-a5ab-462e-9546-02a3c27675d8.png)  
 
-       figure 17
+       figure 17 of the Error during compilation as two files have the same macro names.
 
 # 11 Leaf Sequence 
 
