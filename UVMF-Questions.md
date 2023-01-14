@@ -754,11 +754,11 @@ Error during compilation as two files have the same macro names.
 |Macros can have multiple lines| multiple lines cannot be possible here because parameter is just like declaring variables |
 |We can give value for a macro in command line | parameters value can't be changed in command line|
 
-## Execution stage of macros and parameters
+**Execution stage of macros and parameters**
 
 ![Untitled Diagram drawio (44)](https://user-images.githubusercontent.com/110509375/208600538-05875a31-1ca6-43ad-b0b5-7840cda420c7.png) 
 
-       figure 19: Differences between macros and parameters
+       figure 19: Execution stage of macros and parameters
 
   
 ### Parameters used in macros     
