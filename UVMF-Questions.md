@@ -11,7 +11,7 @@ endgenerate
 
  **genvar**
 Genvar is the loop variable that can be declared inside or outside the generate block.  
-
+* A genvar is a variable used in generate-for loop. It stores positive integer values. It differs from other Verilog variables in that it can be assigned values and changed during compilation and elaboration time.
  
 In this type, we just generate the required module for the required number of times.  
 The below example will show how to do an instantiation of the module for the required number in another module.  
